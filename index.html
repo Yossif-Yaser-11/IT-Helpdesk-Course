@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أكاديمية IT Help Desk — منصة التعلم التفاعلي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&family=Fira+Code:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- غيوم كرتونية متحركة في الخلفية -->
+  <div class="sky-clouds" aria-hidden="true">
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <div class="cloud cloud-3"></div>
+  </div>
+
+  <!-- شريط التنقل العلوي -->
+  <header class="top-navbar">
+    <div class="nav-inner">
+      <button type="button" class="brand-btn" id="btnHomeBrand" title="العودة للرئيسية">
+        <span class="brand-badge">IT</span>
+        <span class="brand-text">
+          <strong>أكاديمية IT Help Desk</strong>
+          <small>تعلّم الدعم الفني باللعب والتطبيق</small>
+        </span>
+      </button>
+
+      <div class="nav-stats">
+        <div class="stat-chip chip-xp" title="نقاط الخبرة">
+          <span>⚡</span>
+          <strong id="navXp">0</strong>
+          <small>XP</small>
+        </div>
+        <div class="stat-chip chip-stars" title="النجوم المكتسبة">
+          <span>⭐</span>
+          <strong id="navStars">0 / 48</strong>
+        </div>
+        <button type="button" class="stat-chip chip-profile" id="btnOpenProfile" title="ملف المتدرب">
+          <span>👤</span>
+          <strong id="navStudentName">مهندس المستقبل</strong>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== الصفحة الرئيسية Dashboard ==================== -->
+  <main id="dashboardView" class="container">
+    <!-- بطاقة الترحيب الرئيسية -->
+    <section class="hero-card">
+      <div class="hero-content">
+        <div class="hero-badges">
+          <span class="pill pill-yellow" id="heroRankBadge">🌱 المستوى 1 • متدرب دعم فني</span>
+          <span class="pill pill-mint">16 محورًا • 88 درسًا • 48 تذكرة وتحدي</span>
+        </div>
+        <h1 class="hero-title">كورس IT Help Desk التفاعلي</h1>
+        <p class="hero-desc">
+          دليلك العملي الكامل لإتقان الدعم الفني والشبكات والويندوز والدومين وحل تذاكر الأعطال، مع محاكي موجه الأوامر CMD واختبارات عملية وشهادة تخرج معتمدة.
+        </p>
+
+        <!-- شريط التقدم العام -->
+        <div class="progress-panel">
+          <div class="progress-head">
+            <span id="heroProgressLabel">التقدم العام: 0 / 16 محورًا • 0 / 88 درسًا</span>
+            <strong id="heroProgressPercent">0%</strong>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="heroProgressFill" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <div class="hero-actions">
+          <button type="button" class="btn btn-primary btn-lg" id="btnResumeLearning">
+            ▶ ابدأ التعلم الآن
+          </button>
+          <button type="button" class="btn btn-gold btn-lg" id="btnOpenCertificate">
+            🎓 شهادة التخرج
+          </button>
+        </div>
+      </div>
+
+      <!-- شخصية كرتونية تعليمية (تيكو مهندس الـ IT) -->
+      <div class="hero-mascot" aria-label="شخصية تيكو مهندس الدعم الفني">
+        <svg viewBox="0 0 240 240" class="mascot-svg" xmlns="http://www.w3.org/2000/svg">
+          <!-- هالة صفراء خلفية -->
+          <circle cx="120" cy="124" r="96" fill="#FFE066" stroke="#1E1E24" stroke-width="5"/>
+          <!-- قوس السماعة -->
+          <path d="M56 105 C56 50, 184 50, 184 105" fill="none" stroke="#1E1E24" stroke-width="11" stroke-linecap="round"/>
+          <path d="M56 105 C56 54, 184 54, 184 105" fill="none" stroke="#FF6B6B" stroke-width="5" stroke-linecap="round"/>
+          <!-- الجسم / القميص -->
+          <rect x="74" y="152" width="92" height="62" rx="24" fill="#4D96FF" stroke="#1E1E24" stroke-width="5"/>
+          <rect x="97" y="168" width="46" height="28" rx="8" fill="#FFFDF7" stroke="#1E1E24" stroke-width="4"/>
+          <text x="120" y="188" text-anchor="middle" font-family="Cairo, sans-serif" font-weight="900" font-size="16" fill="#1E1E24">IT</text>
+          <!-- الرأس الكرتوني (شاشة ذكية) -->
+          <rect x="64" y="72" width="112" height="86" rx="28" fill="#FFFDF7" stroke="#1E1E24" stroke-width="5"/>
+          <rect x="76" y="84" width="88" height="62" rx="18" fill="#232946" stroke="#1E1E24" stroke-width="4"/>
+          <!-- العيون المضيئة -->
+          <circle cx="102" cy="110" r="8" fill="#56CCF2"/>
+          <circle cx="105" cy="107" r="3" fill="#FFFFFF"/>
+          <circle cx="138" cy="110" r="8" fill="#56CCF2"/>
+          <circle cx="141" cy="107" r="3" fill="#FFFFFF"/>
+          <!-- الابتسامة -->
+          <path d="M104 128 Q120 140 136 128" fill="none" stroke="#6BCB77" stroke-width="5" stroke-linecap="round"/>
+          <!-- وسائد السماعة -->
+          <rect x="46" y="96" width="20" height="40" rx="10" fill="#FF6B6B" stroke="#1E1E24" stroke-width="4"/>
+          <rect x="174" y="96" width="20" height="40" rx="10" fill="#FF6B6B" stroke="#1E1E24" stroke-width="4"/>
+          <!-- مايك الدعم الفني -->
+          <path d="M56 134 Q62 150 96 146" fill="none" stroke="#1E1E24" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="98" cy="146" r="5" fill="#FFD166" stroke="#1E1E24" stroke-width="3"/>
+          <!-- نجمة لامعة -->
+          <path d="M196 42 L201 52 L212 54 L204 62 L206 73 L196 67 L186 73 L188 62 L180 54 L191 52 Z" fill="#6BCB77" stroke="#1E1E24" stroke-width="3"/>
+        </svg>
+        <div class="mascot-speech" id="mascotSpeech">
+          أهلًا بك! أنا <strong>تيكو</strong>، جاهز نحل أول تذكرة دعم فني مع بعض؟ 🎧
+        </div>
+      </div>
+    </section>
+
+    <!-- بطاقات الإحصائيات السريعة -->
+    <section class="stats-grid">
+      <div class="mini-stat bg-yellow">
+        <span class="mini-icon">📚</span>
+        <div>
+          <strong id="statLessons">0 / 88</strong>
+          <small>درس مكتمل</small>
+        </div>
+      </div>
+      <div class="mini-stat bg-green">
+        <span class="mini-icon">🎫</span>
+        <div>
+          <strong id="statChallenges">0 / 48</strong>
+          <small>تحدي محلول</small>
+        </div>
+      </div>
+      <div class="mini-stat bg-pink">
+        <span class="mini-icon">💻</span>
+        <div>
+          <strong id="statCmds">0</strong>
+          <small>أمر CMD مُنفّذ</small>
+        </div>
+      </div>
+      <div class="mini-stat bg-purple">
+        <span class="mini-icon">🏆</span>
+        <div>
+          <strong id="statAchievements">0 / 10</strong>
+          <small>إنجاز مفتوح</small>
+        </div>
+      </div>
+    </section>
+
+    <!-- شريط البحث الفوري في جميع الـ 88 درسًا -->
+    <section class="search-section">
+      <div class="search-box-wrap">
+        <span class="search-icon">🔍</span>
+        <input
+          type="text"
+          id="globalSearchInput"
+          class="search-input"
+          placeholder="ابحث فورًا في الـ 88 درسًا والمصطلحات (مثل: BIOS، DHCP، Ping، Rufus، Domain، POP3)..."
+          autocomplete="off"
+        />
+        <button type="button" class="btn-clear-search hidden" id="btnClearSearch" title="مسح البحث">✕</button>
+      </div>
+      <div id="searchResultsBox" class="search-results hidden"></div>
+    </section>
+
+    <!-- شريط الفلاتر ووضع التصفح الحر -->
+    <section class="section-header-bar">
+      <div>
+        <h2 class="section-title">🗺️ خريطة محاور الكورس (16 محورًا)</h2>
+        <p class="section-sub">أكمل الدروس والتحديات لفتح المحور التالي، أو فعّل وضع التصفح الحر للمراجعة السريعة.</p>
+      </div>
+      <div class="filter-controls">
+        <div class="filter-pills" id="moduleFilters">
+          <button type="button" class="filter-pill active" data-filter="all">الكل (16)</button>
+          <button type="button" class="filter-pill" data-filter="open">المفتوحة</button>
+          <button type="button" class="filter-pill" data-filter="done">المكتملة</button>
+        </div>
+        <button type="button" class="btn btn-free-mode" id="btnToggleFreeMode" title="فتح جميع المحاور للتصفح والمراجعة الحرة">
+          🔓 وضع التصفح الحر: <strong id="freeModeLabel">مغلق</strong>
+        </button>
+      </div>
+    </section>
+
+    <!-- شبكة المحاور الـ 16 -->
+    <section class="modules-grid" id="modulesGrid"></section>
+
+    <!-- قسم الإنجازات والأوسمة -->
+    <section class="achievements-section">
+      <div class="section-header-bar">
+        <div>
+          <h2 class="section-title">🏆 أوسمة وإنجازات مهندس الدعم الفني</h2>
+          <p class="section-sub">اجمع الأوسمة مع كل خطوة جديدة تحققها داخل الأكاديمية.</p>
+        </div>
+      </div>
+      <div class="achievements-grid" id="achievementsGrid"></div>
+    </section>
+  </main>
+
+  <!-- ==================== واجهة المحور والدرس التفاعلية Split-Screen ==================== -->
+  <section id="lessonView" class="lesson-view hidden">
+    <!-- شريط المحور العلوي -->
+    <div class="lesson-topbar">
+      <div class="lesson-topbar-right">
+        <button type="button" class="btn btn-secondary btn-sm" id="btnBackToDashboard">
+          ↩ الرئيسية
+        </button>
+        <div class="lesson-heading-wrap">
+          <span class="module-num-badge" id="activeModNum">محور 1</span>
+          <h2 id="activeModTitle">عنوان المحور</h2>
+        </div>
+      </div>
+      <div class="lesson-topbar-left">
+        <span class="pill pill-mint" id="activeModLessonsCount">0 / 4 دروس</span>
+        <span class="pill pill-yellow" id="activeModStarsCount">⭐ 0 / 3</span>
+        <button type="button" class="btn btn-secondary btn-sm" id="btnPrevModule">السابق</button>
+        <button type="button" class="btn btn-primary btn-sm" id="btnNextModule">التالي</button>
+      </div>
+    </div>
+
+    <!-- أزرار التبديل للموبايل -->
+    <div class="mobile-pane-tabs" id="mobilePaneTabs">
+      <button type="button" class="mobile-tab active" data-pane="content">📖 الشرح والدروس</button>
+      <button type="button" class="mobile-tab" data-pane="lab">💻 مختبر CMD والتحديات</button>
+    </div>
+
+    <!-- تقسيم الشاشة إلى جزأين -->
+    <div class="split-workspace">
+      <!-- الجزء الأيمن: الدروس والشرح الكامل -->
+      <div class="pane pane-content active-mobile" id="paneContent">
+        <div class="pane-card">
+          <div class="lessons-strip-header">
+            <h3>📑 دروس هذا المحور</h3>
+            <small>اضغط على أي مصطلح إنجليزي <span class="en-term-demo">EN</span> لنسخه فورًا</small>
+          </div>
+          <div class="lesson-pills-strip" id="lessonPillsStrip"></div>
+
+          <article class="lesson-article" id="lessonArticle">
+            <div class="lesson-article-head">
+              <div class="lesson-title-row">
+                <span class="lesson-seq-badge" id="currentLessonSeq">درس 1</span>
+                <h3 id="currentLessonTitle">عنوان الدرس</h3>
+              </div>
+              <span class="en-term en-term-main hidden" id="currentLessonEnTitle" title="اضغط للنسخ"></span>
+            </div>
+
+            <div class="lesson-body-html" id="lessonBodyHtml"></div>
+
+            <div class="lesson-footer-actions">
+              <button type="button" class="btn btn-secondary" id="btnPrevLesson">⬅ الدرس السابق</button>
+              <button type="button" class="btn btn-success" id="btnMarkLessonRead">✔ تم قراءة الدرس (+10 XP)</button>
+              <button type="button" class="btn btn-primary" id="btnNextLesson">الدرس التالي ➡</button>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- الجزء الأيسر: محاكي CMD + تذاكر وتحديات المحور -->
+      <div class="pane pane-lab" id="paneLab">
+        <!-- محاكي موجه الأوامر CMD -->
+        <div class="pane-card cmd-card">
+          <div class="cmd-header">
+            <div class="cmd-title-group">
+              <span class="cmd-dots"><i></i><i></i><i></i></span>
+              <strong id="cmdLabTitle">💻 محاكي CMD — مختبر الدعم الفني</strong>
+            </div>
+            <span class="pill pill-yellow" id="cmdLabBonusPill">مكافأة المختبر: +15 XP</span>
+          </div>
+          <p class="cmd-scenario" id="cmdLabPrompt"></p>
+
+          <div class="cmd-quick-chips" id="cmdQuickChips"></div>
+
+          <div class="cmd-screen" id="cmdOutputScreen" dir="ltr">
+            <div class="cmd-line cmd-sys">Microsoft Windows [Version 10.0.19045.4170]</div>
+            <div class="cmd-line cmd-sys">IT Help Desk Interactive Lab Simulator — Type 'help' to list commands.</div>
+          </div>
+
+          <form class="cmd-input-row" id="cmdForm" dir="ltr">
+            <span class="cmd-prompt-prefix">C:\Users\IT-Support&gt;</span>
+            <input type="text" id="cmdInput" class="cmd-input" placeholder="ipconfig /all" autocomplete="off" />
+            <button type="submit" class="btn btn-primary btn-sm">تشغيل</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btnCmdClear" title="تنظيف الشاشة">مسح</button>
+          </form>
+        </div>
+
+        <!-- تحديات وتذاكر المحور (3 تحديات) -->
+        <div class="pane-card challenges-card">
+          <div class="challenges-head">
+            <div>
+              <h3>🎯 تذاكر واختبارات المحور</h3>
+              <p>أكمل التحديات لربح النجوم وفتح المحور التالي</p>
+            </div>
+            <span class="pill pill-mint" id="challengesSolvedBadge">0 / 3 محلول</span>
+          </div>
+          <div class="challenges-list" id="challengesList"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== نافذة ملف المتدرب ==================== -->
+  <div class="modal-overlay hidden" id="profileModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>👤 ملف المتدرب والإعدادات</h3>
+        <button type="button" class="modal-close" data-close="profileModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <label class="form-label" for="studentNameInput">اسم المتدرب (يظهر على شهادة التخرج):</label>
+        <input type="text" id="studentNameInput" class="form-input" placeholder="اكتب اسمك الكامل هنا..." maxlength="50" />
+        <div class="modal-actions">
+          <button type="button" class="btn btn-primary" id="btnSaveProfile">💾 حفظ الاسم</button>
+          <button type="button" class="btn btn-danger" id="btnOpenResetConfirm">🗑️ إعادة ضبط التقدم</button>
+        </div>
+        <div class="reset-confirm-box hidden" id="resetConfirmBox">
+          <p>⚠️ هل أنت متأكد من مسح جميع النقاط والدروس المكتملة والبدء من جديد؟</p>
+          <div class="modal-actions">
+            <button type="button" class="btn btn-danger btn-sm" id="btnConfirmReset">نعم، امسح التقدم</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btnCancelReset">إلغاء</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== نافذة شهادة التخرج ==================== -->
+  <div class="modal-overlay hidden" id="certificateModal">
+    <div class="modal-card modal-cert">
+      <div class="modal-header">
+        <h3>🎓 شهادة إتمام كورس IT Help Desk</h3>
+        <button type="button" class="modal-close" data-close="certificateModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="cert-status-banner" id="certStatusBanner"></div>
+
+        <div class="cert-name-bar">
+          <label for="certNameInput">الاسم المطبوع على الشهادة:</label>
+          <input type="text" id="certNameInput" class="form-input" maxlength="50" />
+          <button type="button" class="btn btn-secondary btn-sm" id="btnUpdateCertName">تحديث</button>
+        </div>
+
+        <!-- معاينة الشهادة -->
+        <div class="certificate-sheet" id="certificateSheet">
+          <div class="cert-watermark hidden" id="certWatermark">نموذج معاينة — أكمل الكورس لإزالة العلامة</div>
+          <div class="cert-border-inner">
+            <div class="cert-top-badge">🏆 شهادة إتمام مسار احترافي</div>
+            <h2 class="cert-academy-name">أكاديمية IT Help Desk التفاعلية</h2>
+            <p class="cert-subtitle">تشهد الأكاديمية بأن المتدرب</p>
+            <div class="cert-student-name" id="certDisplayName">مهندس المستقبل</div>
+            <p class="cert-body-text">
+              قد أتمّ بنجاح البرنامج التدريبي العملي الشامل في <strong>الدعم الفني لتكنولوجيا المعلومات (IT Help Desk)</strong>
+              بإجمالي <strong>16 محورًا</strong> و<strong>88 درسًا تطبيقيًا</strong> و<strong>48 تذكرة وتحديًا عمليًا</strong>
+              في صيانة الأنظمة، البايوس، إدارة الأقراص، الشبكات، TCP/IP، DHCP، الدومين، الطابعات، البريد الإلكتروني، وأمن المعلومات.
+            </p>
+            <div class="cert-meta-row">
+              <div>
+                <small>تاريخ الإصدار</small>
+                <strong id="certDisplayDate">2026-12-13</strong>
+              </div>
+              <div class="cert-seal">
+                <span>IT</span>
+                <small>معتمد</small>
+              </div>
+              <div>
+                <small>رقم الشهادة</small>
+                <strong id="certDisplaySerial">IT-HD-2026-001</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-actions cert-actions">
+          <button type="button" class="btn btn-primary" id="btnDownloadCertPng">⬇️ تحميل الشهادة صورة (PNG)</button>
+          <button type="button" class="btn btn-gold" id="btnPrintCertPdf">🖨️ طباعة / حفظ كـ PDF</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- إشعارات منبثقة Toast -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- كانفس الاحتفال -->
+  <canvas id="confettiCanvas" class="confetti-canvas"></canvas>
+
+  <script src="course-data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
